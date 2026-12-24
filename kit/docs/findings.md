@@ -4,7 +4,8 @@ Every bug a tester found, newest round first.
 
 - **Severity:** High (damage, or nobody can use it), Medium (clearly wrong, but there is a way around it), Low (small).
 - **Status:** Open, Fixed in x.y.z, Won't fix (and why), or As designed.
-- A test that shows a bug fails on purpose. It stays until the bug is fixed, and then it passes.
+- A test that shows a bug fails on purpose. Until the bug is fixed it is marked as expected to fail, or kept in a file that the
+  full check leaves out, so that the full check still passes. Whoever fixes the bug takes the mark off, and then it has to pass.
 
 <!-- One heading and one table per round:
 

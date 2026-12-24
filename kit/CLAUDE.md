@@ -14,6 +14,7 @@ How the chats work together: `docs/chat-roles.md`.
 | `<folder>` | <what lives there> |
 | `docs/rules/` | The detail of every area. |
 | `docs/chat-roles.md` | How the chats split the work. |
+| `docs/plans.md` | What comes next, and what was decided. |
 | `docs/findings.md` | Every bug the testers found, and what happened to it. |
 | `CHANGELOG.md` | What changed in each version. |
 

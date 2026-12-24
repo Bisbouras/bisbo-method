@@ -5,7 +5,8 @@
 Let one Claude chat do everything and it will plan the work, build it, mark its own homework and tell you it went great.
 
 This splits the job up. One chat plans with you. Others build. Others try to break what was built. Nothing is finished until
-someone saw it work, and unless you choose otherwise, nothing gets committed until you do it.
+someone saw it work. And unless you choose otherwise, the commits are yours: the usual commands for committing and pushing are
+blocked for Claude.
 
 I build [Feltro](https://feltro.club) this way, a free play-money poker site for friends: 255 commits, 48 versions and about
 150 logged findings so far, with more lines of tests than lines of code. A lot of the rules in here exist because something went
@@ -14,7 +15,7 @@ wrong once.
 ## Start
 
 Read [`SETUP.md`](SETUP.md) first. It is short, and it is what your Claude is going to follow. Do that with any stranger's repo,
-including mine. Then open your project in Claude Code and paste this:
+including mine. Then open your project's main folder in Claude Code and paste this:
 
 ```
 Clone https://github.com/Bisbouras/bisbo-method into a temporary folder, read its SETUP.md, and set up this project with it.
@@ -73,8 +74,10 @@ That is on Max. On a small plan, start with a thinker and one coder.
 - **It is not for tiny jobs.** To change one button, just ask Claude to change the button.
 - **The blocks stop accidents, not a determined chat.** They match the text of a command, and there are ways around that.
 - **It does not know if your thing is any good.** It can show that the button works. Whether anyone wants the button is on you.
-- **It is proven on my projects, not on yours.** That means a web app and a game, one person deciding, on Windows, in the
-  Claude desktop app. The terminal should work too, but I have not tested the method there.
+- **It is used on my projects, not proven on yours.** That means a web app and a game that has only just started, one person
+  deciding, on Windows, in the Claude desktop app. The terminal should work too, but I have not tested the method there.
+- **Some of it is new.** I have worked with role chats since November 2026. The blocks, the "Done when" list and a few other
+  rules only joined in late December, so they have seen much less use.
 
 ## What is in the box
 

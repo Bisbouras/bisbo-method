@@ -75,8 +75,11 @@ When enough has changed, hold a round.
 
 1. The thinker writes what the round covers. You approve it.
 2. Two or three testers can work at once if they never overlap: separate areas, separate ports and databases, and each in its
-   own git worktree (a second copy of the project folder that git makes for you).
+   own git worktree (a second copy of the project folder that git makes for you). They copy their tests into the main folder
+   before that second copy goes.
 3. Each finding says how to reproduce it, how bad it is and where it lives. Where possible, a test that fails shows it.
+   That test is marked as expected to fail, or kept out of the full check, until the bug is fixed. Otherwise no chat could finish
+   anything after a round.
 4. Findings go in `docs/findings.md`. Only confirmed ones get fixed. "Won't fix" is allowed, with the reason.
 
 If your project has screens, build a page that shows each state directly. Testers should not have to play through the whole app
@@ -89,17 +92,26 @@ but nobody walks through it by accident. Turn the rules that matter most into wa
 
 The kit's `.claude/settings.json` blocks:
 
-- committing and pushing;
+- the usual ways to commit and push, including the commands that can make a commit on the side (`git merge`, `git pull`,
+  `git revert`, `git cherry-pick`, `git rebase`);
 - the usual ways to throw away uncommitted work (`git reset --hard`, `git restore`, `git clean` and friends), because several
   chats share one folder and one of them will be wrong about whose changes those are;
-- `git checkout` as a whole, because the same command switches branches and wipes files. `git switch` still changes branches;
+- `git stash` as a whole, because it takes away everybody's uncommitted work, not only the chat's own;
+- `git checkout` as a whole, because the same command switches branches and wipes files. `git switch` still changes branches,
+  as long as it is not forced;
 - the GitHub commands that are hardest to take back;
 - reading common secrets files;
 - editing the settings file with Claude's own tools, so that a chat does not loosen its own rules in passing.
 
-**What this does not cover:** the blocks match the text of a command. A script that opens a file by itself, or a command put
-together in an unusual way, gets past them. They stop mistakes, they are not security. If you need that, use Claude Code's
-sandbox or a separate machine.
+**They only load from the folder a chat was opened in.** Open every chat in the project's main folder, not in a subfolder.
+
+**What this does not cover:** the blocks match the text of a command. Some ordinary commands get past them, such as `rm`, `git rm`,
+`npm version` (it makes a commit) and `git show HEAD:file > file` (it overwrites the file). So does a script, or a command put
+together in an unusual way, and a search through the whole folder can still show what is in a secrets file. They stop mistakes,
+they are not security. If you need that, use Claude Code's sandbox or a separate machine.
+
+**What they cost you:** a few harmless commands are blocked too, such as `git stash list`, `git checkout -b` (`git switch -c` does
+the same) and `git merge --abort`. If a merge of yours gets stuck, you have to back out of it yourself.
 
 Before adding a rule, ask where the lesson belongs. Something was not checked: add a check. Two chats got in each other's way:
 split the files. "Be careful" is not a rule, it is a hope.
@@ -121,8 +133,9 @@ coder's chat, the report goes back to the thinker.
 - **`CLAUDE.md` stays short.** It is loaded into every chat, so every line is paid for again and again. It holds the hard rules,
   the layout and pointers. Mine grew to 44 KB before I cut it in half.
 - **Every rule lives in one place.** Detail goes in `docs/rules/`, one file per area. A summary points there, it does not repeat.
-- **Where things stand** is in `CHANGELOG.md`, `docs/findings.md` and `git log`, not in a chat's head.
-- **Decisions get written down with the date and the reason.** In a month nobody remembers why, and that includes you.
+- **Where things stand** is in `docs/plans.md`, `CHANGELOG.md`, `docs/findings.md` and `git log`, not in a chat's head.
+- **Decisions get written down with the date and the reason,** in `docs/plans.md`. In a month nobody remembers why, and
+  that includes you.
 - **Your own preferences go in your personal file.** Claude's own notes belong to one project, so a new project starts out
   without them. `personal/CLAUDE.md` is a start.
 
