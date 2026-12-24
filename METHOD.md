@@ -61,6 +61,10 @@ it again.
 - **The thinker runs the check again** and reads the changes against the brief. It also makes sure that the commit is complete. With
   several chats in one folder, a check can pass because of a file that is not in the commit.
 - **A bug fix proves itself.** Its test has to fail on the old code first. A test that was already green proves nothing.
+- **A good test also checks what must not change.** A script that should hide one paragraph and hides the whole page still runs
+  without errors. So the test looks at the paragraph that has to go and at the ones that have to stay.
+- **You are not the user.** Your computer is fast and the server is right next to it. The `verify` skill says what else a web page
+  has to survive: a phone, a slow connection, only a keyboard. The rules for building one are in `kit/docs/rules/web.md`.
 - **A fresh look before the report.** On anything bigger than a word or a number, a subagent (a helper that has not seen
   the chat) gets the brief and the changes and hunts for real bugs, not style. Three rounds at most, or it never ends.
 - **The same failure twice: stop.** Report what was tried, expected and seen. Attempt number seven is rarely the good one.

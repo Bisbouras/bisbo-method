@@ -80,6 +80,7 @@ blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
 | `docs/brief-template.md` | `docs/brief-template.md` | Show the difference and ask. |
 | `docs/plans.md` | `docs/plans.md` | Leave it alone. If the project keeps its plans in another file, use that name in `CLAUDE.md` and `docs/chat-roles.md` and skip this one. |
 | `docs/findings.md` | `docs/findings.md` | Leave it alone. |
+| `docs/rules/web.md` | `docs/rules/web.md` | Only for a project with web pages. Show the difference and ask. |
 | `CHANGELOG.md` | `CHANGELOG.md` | Leave it alone. |
 | `.claude/skills/verify/SKILL.md` | `.claude/skills/verify/SKILL.md` | Leave it alone. If it has another name, use that name in `CLAUDE.md` and `docs/chat-roles.md`. |
 | `.claude/settings.json` | `.claude/settings.json` | Add the missing `deny` lines, in the same order, because the lines with `!` only work after the one above them. Keep everything that is there. |
@@ -98,7 +99,7 @@ blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
   things out of `CLAUDE.md`: the line about committing, and the sentence that says secrets are also blocked. In
   `docs/chat-roles.md`, say that the blocks only hold for the owner. Tell the owner that on Windows a chat in a worktree may have
   no blocks either.
-- **`docs/` is published as a website:** use `notes/` wherever this guide or the kit says `docs/`. That covers the kit's four
+- **`docs/` is published as a website:** use `notes/` wherever this guide or the kit says `docs/`. That covers the kit's own
   files, `docs/rules/`, the names in the table in step 2, and every path written inside the files you make, the brief template
   included.
 - **Strangers can read the repository:** add the bug list and the plans file to `.gitignore`, under the folder they have in this
@@ -118,6 +119,10 @@ blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
 - **`docs/rules/`:** make one file for each area that really exists in the project, a few lines each: what it covers, and the
   rules the code already follows. Do not make up areas or rules. End each rule that you worked out from the code with "(not
   confirmed)", and show the owner the full text in your report. The mark goes when the owner says that the rule is right.
+- **`docs/rules/web.md`:** copy it only if the project has pages that open in a browser. If it has none, also take out the UI
+  coder's line about it and the web page row in the verify skill. These rules are general, so they get no "(not confirmed)".
+  Show the owner the text with the plan in step 3, and leave out the lines they do not want. If you saw the code do something
+  else, say so in the report and change nothing.
 - **Verify skill:** fill it only with commands you found in the project. Run each of them once if it is safe and quick, and say
   which ones you did not run.
 - **If Claude may commit:** leave the `git` lines with `commit`, `merge`, `pull`, `revert`, `cherry-pick` and `rebase` out of the

@@ -102,8 +102,9 @@ That is on Max. On a small plan, start with a thinker and one coder.
 | [`personal/CLAUDE.md`](personal/CLAUDE.md) | How you like to be spoken to and asked. Optional, for all your projects at once. |
 
 Prefer doing it by hand? Copy what is inside `kit/` into your project, including the hidden `.claude` folder, and fill in
-everything between `<` and `>`. Leave `docs/brief-template.md` as it is, that one gets filled in for each task. Step 2 of
-[`SETUP.md`](SETUP.md) has the folder names to use, and step 4 says what to put in `.gitignore`.
+everything between `<` and `>`. Leave `docs/brief-template.md` as it is, that one gets filled in for each task. Leave out
+`docs/rules/web.md` if your project has no web pages. Step 2 of [`SETUP.md`](SETUP.md) has the folder names to use, and step 4
+says what to put in `.gitignore`.
 
 ## How to remove it
 

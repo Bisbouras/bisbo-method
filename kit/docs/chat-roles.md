@@ -117,6 +117,8 @@ Finds bugs. Never fixes them.
 
 - Shows each bug with a test that fails, where that is possible. It must not break the full check: <how this project marks a test
   that is expected to fail, or the file name ending that the full check leaves out>. The id of the finding goes next to it.
+- **A good test also checks what must not change.** Hiding one paragraph and hiding the whole page both run without errors. Where
+  there can be several of something, tries none, one and many.
 - Reports each finding with how to make it happen, how bad it is (High, Medium, Low) and where it lives. Also says what was not
   covered.
 - Works in its own worktree, with its own port and database, when another tester is running. Sets those on the command line, not in
@@ -128,6 +130,8 @@ Builds the front end in `<UI folder>`.
 
 - Adds no logic that belongs in the core. Builds against what the brief says the core provides.
 - Looks at the result at the sizes the brief names, and sends pictures.
+- On web pages, reads `docs/rules/web.md` first. What gets forgotten most: real buttons, links and labels, a focus outline that
+  can be seen, and text from users shown as text, never as HTML.
 
 ## Reviewer
 

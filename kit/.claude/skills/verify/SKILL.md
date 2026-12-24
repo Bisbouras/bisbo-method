@@ -26,6 +26,7 @@ file>`. Never run two full checks at once.
 | Changed | Also do |
 | --- | --- |
 | A bug | Its test fails on the old code first, then passes |
+| A web page | Look at it at phone width, with only the keyboard, on a slow connection, with the text at 200%, and with something that fails to load. Your own fast computer hides all of these. The browser's developer tools can imitate a phone, a slow connection and a failed request. |
 | <Saved data or its format> | <Open old data with the new version> |
 | <Something that has to stay fast> | <Measure before and after> |
 
