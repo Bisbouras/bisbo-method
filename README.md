@@ -62,9 +62,11 @@ Here is [what a brief looks like](examples/brief.md), and here is [the whole met
 
 ## What it costs
 
-More chats use more of your plan. One big test round plus one big plan once ate about a quarter of my weekly limit on Max.
-That is why the method also says which model does what: the strongest one for planning and risky work, a cheaper one for
-everyday building and testing, the cheapest for looking things up. On a small plan, start with a thinker and one coder.
+Less than you would think. Early on, one big test round plus one big plan ate about a quarter of my weekly limit on Max. Two
+rules came out of that: every new task gets a new chat, and every job gets the cheapest model that can do it. Since then I rarely
+think about my limit, even with several chats running.
+
+That is on Max. On a small plan, start with a thinker and one coder.
 
 ## What it does not do
 
