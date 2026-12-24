@@ -14,6 +14,9 @@ wrong once.
 
 ## Start
 
+You need [Claude Code](https://code.claude.com/docs/en/quickstart), in the desktop app or the terminal, and
+[git](https://git-scm.com/downloads). The free Claude plan does not include Claude Code.
+
 Read [`SETUP.md`](SETUP.md) first. It is short, and it is what your Claude is going to follow. Do that with any stranger's repo,
 including mine. Then open your project's main folder in Claude Code and paste this:
 
@@ -48,6 +51,15 @@ Start with those three. The kit has more roles for when you need them: UI coder,
 cheap lookup chat for quick questions (mine is called the Luddite).
 
 Here is [what a brief looks like](examples/brief.md), and here is [the whole method](METHOD.md).
+
+## One bug, four chats
+
+A tester broke Feltro's saving on purpose and found that if you deleted your account right then, your table stayed open with
+nobody in charge. A coder fixed it, and it went live. Then a reviewer, who had not seen the coder's report, read the code: at a
+quiet table, the fix did nothing. The hole got closed, and another tester went over it all again and found nothing. It took about
+a day.
+
+In one chat, it would probably have ended at "fixed".
 
 ## Rules that earned their place
 
@@ -91,6 +103,18 @@ That is on Max. On a small plan, start with a thinker and one coder.
 
 Prefer doing it by hand? Copy what is inside `kit/` into your project, including the hidden `.claude` folder, and fill in
 everything between `<` and `>`. Leave `docs/brief-template.md` as it is, that one gets filled in for each task.
+
+## How to remove it
+
+There is nothing to uninstall, it is all plain files in your project. If you already had one of these files, take out only what
+setup added.
+
+1. **Undo the blocks yourself,** in `.claude/settings.json` (or `settings.local.json`): delete the lines under `deny` that came from
+   here. Claude can't do it for you, that file is blocked too.
+2. **Delete what you don't want to keep:** `docs/chat-roles.md`, `docs/brief-template.md`, `docs/plans.md`, `docs/findings.md`,
+   `docs/rules/`, `.claude/skills/verify/` and `CHANGELOG.md`.
+3. **Clean up `CLAUDE.md`:** take out the lines that point to files you deleted.
+4. **If you took the personal preferences,** they are in `~/.claude/CLAUDE.md`, and they count for all your projects.
 
 ## Credits
 
