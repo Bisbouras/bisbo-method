@@ -1,6 +1,6 @@
 # bisbo-method
 
-**Run Claude like a small team. You stay the boss.**
+**Run Claude like a small, focused company. Stay in control of all important decisions, without slowing down progress.**
 
 Let one Claude chat do everything and it will plan the work, build it, mark its own homework and tell you it went great.
 
@@ -28,7 +28,7 @@ There is no code in here: only text files, and one settings file that does nothi
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
   You(["You<br/>decide and commit"]) <--> T["Thinker<br/>plans, writes briefs, checks"]
   T -- brief --> C["Coder<br/>builds"]
   T -- brief --> Q["Tester<br/>tries to break it"]
