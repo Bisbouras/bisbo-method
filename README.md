@@ -17,7 +17,7 @@ wrong once.
 You need [Claude Code](https://code.claude.com/docs/en/quickstart), in the desktop app or the terminal, and
 [git](https://git-scm.com/downloads). The free Claude plan does not include Claude Code.
 
-Read [`SETUP.md`](SETUP.md) first. It is short, and it is what your Claude is going to follow. Do that with any stranger's repo,
+Read [`SETUP.md`](SETUP.md) first, because that is what your Claude is going to follow. Do that with any stranger's repo,
 including mine. Then open your project's main folder in Claude Code and paste this:
 
 ```
@@ -102,7 +102,8 @@ That is on Max. On a small plan, start with a thinker and one coder.
 | [`personal/CLAUDE.md`](personal/CLAUDE.md) | How you like to be spoken to and asked. Optional, for all your projects at once. |
 
 Prefer doing it by hand? Copy what is inside `kit/` into your project, including the hidden `.claude` folder, and fill in
-everything between `<` and `>`. Leave `docs/brief-template.md` as it is, that one gets filled in for each task.
+everything between `<` and `>`. Leave `docs/brief-template.md` as it is, that one gets filled in for each task. Step 2 of
+[`SETUP.md`](SETUP.md) has the folder names to use, and step 4 says what to put in `.gitignore`.
 
 ## How to remove it
 

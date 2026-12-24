@@ -58,14 +58,15 @@ it again.
 ## Checking the work
 
 - **Done means seen.** A report quotes the command and its result. "Should pass" means nobody looked.
-- **The thinker runs the check again** and reads the changes against the brief.
+- **The thinker runs the check again** and reads the changes against the brief. It also makes sure that the commit is complete. With
+  several chats in one folder, a check can pass because of a file that is not in the commit.
 - **A bug fix proves itself.** Its test has to fail on the old code first. A test that was already green proves nothing.
-- **A fresh look before the report.** On bigger work, a subagent (a helper that has not seen the chat) gets the brief and the
-  changes and hunts for real bugs, not style. Three rounds at most, or it never ends.
+- **A fresh look before the report.** On anything bigger than a word or a number, a subagent (a helper that has not seen
+  the chat) gets the brief and the changes and hunts for real bugs, not style. Three rounds at most, or it never ends.
 - **The same failure twice: stop.** Report what was tried, expected and seen. Attempt number seven is rarely the good one.
 - **Check by the cost of undo.** If one revert takes it back, the check and a look are enough. If it lives on in saved data, test
   it against old data and have a reviewer read it. If nobody can take it back (a deploy, a sent message, deleted data, money),
-  it is yours alone.
+  it is yours alone, and setup blocks the commands for it that it finds.
 - **Write the recipe down.** The `verify` skill in the kit holds the exact steps for testing and looking at your project, so
   that no chat has to work them out again.
 
@@ -80,7 +81,8 @@ When enough has changed, hold a round.
 3. Each finding says how to reproduce it, how bad it is and where it lives. Where possible, a test that fails shows it.
    That test is marked as expected to fail, or kept out of the full check, until the bug is fixed. Otherwise no chat could finish
    anything after a round.
-4. Findings go in `docs/findings.md`. Only confirmed ones get fixed. "Won't fix" is allowed, with the reason.
+4. Findings go in `docs/findings.md`. The thinker makes each one happen again, and only those that do get fixed. "Won't fix" is
+   allowed, with the reason. If strangers can read your repository, keep that list out of git: it says how to break your project.
 
 If your project has screens, build a page that shows each state directly. Testers should not have to play through the whole app
 to see one error message.
@@ -99,8 +101,9 @@ The kit's `.claude/settings.json` blocks:
 - `git stash` as a whole, because it takes away everybody's uncommitted work, not only the chat's own;
 - `git checkout` as a whole, because the same command switches branches and wipes files. `git switch` still changes branches,
   as long as it is not forced;
-- the GitHub commands that are hardest to take back;
-- reading common secrets files;
+- the GitHub commands that are hardest to take back, and `npm publish`;
+- the commands that deploy your project or change live data, as far as you and setup named them;
+- opening common secrets files, to read or to change them;
 - editing the settings file with Claude's own tools, so that a chat does not loosen its own rules in passing.
 
 **They only load from the folder a chat was opened in.** Open every chat in the project's main folder, not in a subfolder.
@@ -108,10 +111,12 @@ The kit's `.claude/settings.json` blocks:
 **What this does not cover:** the blocks match the text of a command. Some ordinary commands get past them, such as `rm`, `git rm`,
 `npm version` (it makes a commit) and `git show HEAD:file > file` (it overwrites the file). So does a script, or a command put
 together in an unusual way, and a search through the whole folder can still show what is in a secrets file. They stop mistakes,
-they are not security. If you need that, use Claude Code's sandbox or a separate machine.
+they are not security. If you need that, use Claude Code's sandbox (on macOS, Linux or WSL2, not on plain
+Windows) or a separate machine.
 
 **What they cost you:** a few harmless commands are blocked too, such as `git stash list`, `git checkout -b` (`git switch -c` does
-the same) and `git merge --abort`. If a merge of yours gets stuck, you have to back out of it yourself.
+the same) and `git merge --abort`. If a merge of yours gets stuck, you have to back out of it yourself. Claude can't create or
+change a `.env` file either, so that one is yours too.
 
 Before adding a rule, ask where the lesson belongs. Something was not checked: add a check. Two chats got in each other's way:
 split the files. "Be careful" is not a rule, it is a hope.

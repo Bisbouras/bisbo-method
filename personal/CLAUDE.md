@@ -23,7 +23,8 @@ stays short. Facts about a project go in that project.
 
 ## Commits
 
-- I commit and push. "Let's commit" means give me the message and the files. Only "commit it for me" means do it, asked each time.
+- I commit and push. "Let's commit" means give me the message and the files. Only "commit it for me" means do it, asked each time,
+  and only in a project where commits are not blocked.
 
 ## Chats and helpers
 
