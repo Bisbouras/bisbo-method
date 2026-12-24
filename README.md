@@ -62,9 +62,9 @@ Here is [what a brief looks like](examples/brief.md), and here is [the whole met
 
 ## What it costs
 
-Less than you would think. Early on, one big test round plus one big plan ate about a quarter of my weekly limit on Max. Two
-rules came out of that: every new task gets a new chat, and every job gets the cheapest model that can do it. Since then I rarely
-think about my limit, even with several chats running.
+Less than you would think. Early on, one big test round plus one big plan ate about a quarter of my weekly limit on Max, so now
+every job gets the cheapest model that can do it. That 549,000-token chat helped burn a whole 5-hour limit on Pro, so now every
+new task gets a new chat. Since then I rarely think about my limit, even with several chats running.
 
 That is on Max. On a small plan, start with a thinker and one coder.
 
