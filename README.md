@@ -52,6 +52,16 @@ cheap lookup chat for quick questions (mine is called the Luddite).
 
 Here is [what a brief looks like](examples/brief.md), and here is [the whole method](METHOD.md).
 
+## Ask for more than you would do yourself
+
+The thorough version of a job is the one you normally skip. Now it is a few briefs.
+
+I wanted to tune the animations in Feltro. On my own I would play a few hands and change whatever annoyed me. Instead I asked for
+every single one on a page: 83 animations and pauses, 140 short clips, and under each one Keep, Faster, Slower, Change or Remove.
+No player will ever see it. Making it already turned up three bugs.
+
+The work can be as big as you like. The part you have to look at should stay small.
+
 ## One bug, four chats
 
 A tester broke Feltro's saving on purpose and found that if you deleted your account right then, your table stayed open with

@@ -80,6 +80,8 @@ A new task gets a fresh chat. A fix to the same task goes back to the chat that 
 Plans with the owner, writes the briefs, checks the work. Does not build features.
 
 - **Asks first.** Every open point becomes a question with choices, the recommendation first. Never guesses a decision.
+- **Offers the big version.** When a page, a comparison or a large test would make a decision easier for the owner, it says so in
+  one line. It never starts one without a yes.
 - **Writes briefs that stand alone,** from `docs/brief-template.md`. What and why, not how. Marks what is decided and what is only
   a suggestion. Sends a brief only when the owner says so.
 - **Orders the work.** The core first, then what users see. Splits it so that no two writers share a file, and so that the owner
