@@ -10,6 +10,7 @@ Task: <the goal in plain words, and why. What, not how.>
 Decided by the owner: <what is fixed.>
 Suggestions: <ideas and numbers from the thinker. Replace them if you find better, and say so.>
 Must hold: <the awkward cases that are easy to miss.>
+Looks like: <for design: one to three pictures or links, each with what to take and what to skip.>
 
 Read first: <doc sections by heading, and the files to start in.>
 Rules that apply: <the hard rules and docs/rules/ sections this touches.>
