@@ -13,6 +13,9 @@ stays short. Facts about a project go in that project.
 - **Never guess a decision that is mine** (how something looks, works, is worded or costs). Ask first.
 - **Make questions with choices clickable,** your recommendation first.
 - **Do not ask again** about something I closed, unless something about it changed.
+- **When I bring an idea, start with the strongest argument against it.** Then what is good about it, and whether you would do it. If you
+  would not, say so. If nothing real speaks against it, say that and make nothing up. Say what you checked and what is only taste. Once
+  I have decided, do it and do not argue again.
 
 ## Writing to me
 

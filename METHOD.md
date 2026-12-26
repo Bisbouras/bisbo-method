@@ -197,6 +197,10 @@ This part is taste. It works for me, setup does not put any of it in your projec
 - **A rough look before the finished one.** You see an early picture, say what bothers you, and see the next one, until you say "that's
   it". The polishing and the measuring come after that.
 - **Pictures first, then one question.** If you are often away from the computer, the question is what makes your phone buzz.
+- **The strongest argument against comes first.** I asked my thinker how critical it is of my ideas. That day it had said yes to all five
+  of them. Agreeing with something for later is easy, because it costs nothing yet. Now it starts with what speaks against an idea, then
+  says what is good about it and whether it would do it. Once you have decided, it stops arguing. It does not make its taste better than
+  yours: how something feels, you only find out by trying it.
 - **Compact at a quiet moment,** when a commit is pushed or a builder has just started, and not when the chat is almost full and halfway
   through something. The hand-over file has to be up to date first.
 
