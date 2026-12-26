@@ -53,14 +53,15 @@ Use clickable questions if you can, your recommendation first. Leave out whateve
    block and a hard rule in `CLAUDE.md`.
 6. **What is the full check?** The one command, or short list, that has to pass before anything counts as done. If there is
    none, suggest the smallest useful one and say that it still has to be built.
-7. **Personal preferences too?** Offer `personal/CLAUDE.md`: how the owner likes to be asked and answered, for all their projects.
-8. **How should the chats work with you?** This is taste, so do not decide it for them. Skip what their personal file already answers.
+7. **How should the chats work with you?** This is taste, so do not decide it for them. Skip what their own `~/.claude/CLAUDE.md`
+   already answers. `personal/CLAUDE.md` in this repository does not count: those are somebody else's habits.
    - **Names:** only role and model ("Coder Opus"), or with the task behind it ("Coder Opus (saving)"). The second one helps when several
      chats of the same role run at once.
    - **Starting a chat:** the thinker waits for "send it", so the owner sees every brief first (recommend this to somebody new), or it
      starts as soon as the owner has decided the work.
    - **While they use the computer:** how many heavy jobs at once, and whether windows may pop up, on which screen. Suggest two modes:
      at the PC one heavy job at a time and no windows, away two. Ask whether they need a third one, for games or calls.
+8. **Personal preferences too?** Offer `personal/CLAUDE.md`: how the owner likes to be asked and answered, for all their projects.
 
 Do not ask about folder names. Use these, show them in the plan, and change them if the owner wants something else:
 
@@ -77,7 +78,7 @@ The chats make these files and folders when they first need them. Do not create 
 ## 3. Show the plan and wait
 
 List every file you would create and every file you would add to, with one line on each, `.gitignore` included. Say what will be
-blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
+blocked, in plain words, what the blocks do not cover, and that the lock folder's commands get allowed. Then ask for a yes.
 
 ## 4. Copy and fill
 
@@ -121,7 +122,7 @@ blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
 - **`docs/brief-template.md`:** copy it as it is. Its placeholders are filled in for each task, not now. Only the "Don't commit"
   line changes, if Claude may commit, and the folder name, if you use `notes/`.
 - **`docs/chat-roles.md`:** delete the roles the owner did not pick, both the starter line and the section. The three answers from
-  question 8 go where the file asks for them.
+  question 7 go where the file asks for them.
 - **Failing tests, in the tester's section:** write down how this project marks a test that is expected to fail, for example
   `it.fails` in Vitest, `it.failing` in Jest or `xfail(strict=True)` in pytest. If its test tool has nothing like that, pick a file
   name ending, and say in the report that the full check still has to leave those files out.
@@ -139,7 +140,7 @@ blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
   "merge" and change what no longer fits, including the personal preferences. The lines that protect unfinished work stay in
   every case. In `docs/chat-roles.md`, "Never commit or push" becomes: "Commit only when the owner says so, each time. Name your
   own files in the command. Never `git add .`, `git add -A` or `git commit -a`: they take other chats' unfinished work along."
-- **No git, because the owner does not want it:** skip step 5.4 and the first step in the report. Say that worktrees will not
+- **No git, because the owner does not want it:** skip step 5.5 and the first step in the report. Say that worktrees will not
   work, and that there is no history to go back to when something goes wrong.
 - **More secrets:** add a `Read(...)` line for every secrets file of this project that is not covered yet, by its name only.
   If the project's example file has another name, such as `.env.dist` or `.env.local.example`, add a `Read(!**/.env.dist)` line for
@@ -147,9 +148,14 @@ blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
 - **Commands nobody can take back:** add two lines for each command from question 5, one for each shell, such as
   `Bash(npm run deploy *)` and `PowerShell(npm run deploy *)`. Block the script and the command inside it. These stay in every
   case, also when Claude may push. If a push is what deploys the project, say so, and recommend that only the owner pushes.
+- **The lock for heavy jobs:** its folder is outside the project, so Claude Code may ask for permission every time, and that chat then
+  waits where nobody looks. Give the settings file an `allow` list with the exact commands: `Bash(mkdir ~/claude-heavy.lock)`,
+  `Bash(rmdir ~/claude-heavy.lock)`, and the same two with `PowerShell`. If the owner allows two heavy jobs at once, add the same
+  four for `~/claude-heavy.lock2`. Never put a `*` in these lines.
 - **Do the settings file last.** It blocks Claude from editing it again, which is the point.
-- **Personal preferences**, only if the owner wants them: they go in `~/.claude/CLAUDE.md`. Let the owner go through the lines
-  first. If that file exists, show what you would add and ask.
+- **Personal preferences**, only if the owner wants them: they go in `~/.claude/CLAUDE.md`. First change the lines about names,
+  starting a chat, heavy jobs and windows to what they answered in question 7. Then let the owner go through all the lines.
+  If that file exists, show what you would add and ask.
 
 ## 5. Check that it holds
 
@@ -157,9 +163,11 @@ blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
 2. Try `git stash list`, and `git commit --dry-run` too if commits are blocked. They change nothing, and Claude Code has to refuse
    them. If one runs, check first that this chat was opened in the project's main folder. If it was, tell the owner that the
    block is not working yet and that a new session may be needed. Do not try to get around the block in any other way.
-3. No placeholder is left that you did not report.
-4. `git status` shows only the files from the plan. In a new repository it shows everything, so go by the names there.
-5. If the bug list and the plans stay out of git, `git check-ignore` names both.
+3. Make the lock folder and remove it again, with the two commands from `docs/chat-roles.md`. If Claude Code asks for permission, tell
+   the owner that the `allow` lines are not working yet. If the folder was already there, leave it alone: another project is using it.
+4. No placeholder is left that you did not report.
+5. `git status` shows only the files from the plan. In a new repository it shows everything, so go by the names there.
+6. If the bug list and the plans stay out of git, `git check-ignore` names both.
 
 ## 6. Report
 

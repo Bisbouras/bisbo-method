@@ -14,6 +14,7 @@ Looks like: <for design: one to three pictures or links, each with what to take 
 
 Read first: <doc sections by heading, and the files to start in.>
 Rules that apply: <the hard rules and docs/rules/ sections this touches.>
+Your files: <when another chat builds at the same time: the files that belong to this job.>
 Out of scope: <what not to touch, and who else is working where.>
 Stop at: <for tuning: when to stop trying and report what you reached.>
 Small changes to take along: <one-line changes from the list, if any.>

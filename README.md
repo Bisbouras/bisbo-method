@@ -50,7 +50,8 @@ flowchart TB
 Start with those three. The kit has more roles for when you need them: UI coder, reviewer, designer, marketer, scout, and a
 cheap lookup chat for quick questions (mine is called the Luddite).
 
-Here is [what a brief looks like](examples/brief.md), and here is [the whole method](METHOD.md).
+Here is [what a brief looks like](examples/brief.md), and here is [the whole method](METHOD.md). How I let it work through the
+night is in there too, under [Worth a try](METHOD.md#worth-a-try).
 
 ## Ask for more than you would do yourself
 
@@ -115,7 +116,7 @@ That is on Max. On a small plan, start with a thinker and one coder.
 Prefer doing it by hand? Copy what is inside `kit/` into your project, including the hidden `.claude` folder, and fill in
 everything between `<` and `>`. Leave `docs/brief-template.md` as it is, that one gets filled in for each task. Leave out
 `docs/rules/web.md` if your project has no web pages. Step 2 of [`SETUP.md`](SETUP.md) has the folder names to use, and step 4
-says what to put in `.gitignore`.
+says what to put in `.gitignore` and which two commands to allow for the lock folder.
 
 ## How to remove it
 
@@ -123,7 +124,7 @@ There is nothing to uninstall, it is all plain files in your project. If you alr
 setup added.
 
 1. **Undo the blocks yourself,** in `.claude/settings.json` (or `settings.local.json`): delete the lines under `deny` that came from
-   here. Claude can't do it for you, that file is blocked too.
+   here, and the ones under `allow` about the lock folder. Claude can't do it for you, that file is blocked too.
 2. **Delete what you don't want to keep:** `docs/chat-roles.md`, `docs/brief-template.md`, `docs/plans.md`, `docs/findings.md`,
    `docs/rules/`, `.claude/skills/verify/` and `CHANGELOG.md`.
 3. **Clean up `CLAUDE.md`:** take out the lines that point to files you deleted.

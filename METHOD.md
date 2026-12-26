@@ -136,7 +136,8 @@ split the files. "Be careful" is not a rule, it is a hope.
 - One full check at a time, and everybody stops what they started. Your computer is also where you live.
 - **One lock for heavy jobs, for all your projects together.** Before a full check, a long test run or a render, a chat makes a folder
   with an agreed name, and removes it afterwards. If the folder is already there, it does something light and tries again later.
-  Two projects with a lock each do not see each other.
+  Two projects with a lock each do not see each other. A chat that dies leaves its folder behind, so the thinker may clear an old one
+  once it knows that the job is gone. It is an agreement, not a block: it does not stop a chat that forgets it.
 - **If you use the same computer, say what may run meanwhile.** Setup asks, because this depends on your computer and on you. A start:
   at the PC one heavy job at a time and no windows popping up, away a bit more. You may want a third mode for games or calls. Whatever
   you allow, look where the windows really open. Mine were supposed to be off the screen, and every one of them stood on my main one.

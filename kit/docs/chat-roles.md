@@ -46,10 +46,14 @@ If the chats can message each other, reports go straight to the thinker. If not,
 - **What may run when, set by the owner:** <one line for each mode, for example "At the PC: one heavy job at a time for all chats
   together, and no windows popping up. Away: two heavy jobs at once are fine.">. In every mode: never two full checks at once. The
   strictest one counts until the owner says otherwise.
-- **The lock for heavy jobs:** before a full check, a long test run or a render, make the folder `<lock folder>` with `mkdir` (never
-  `mkdir -p`: it has to fail when the folder is there), and remove it right after. If it is already there, do something light and try
-  again later. Never remove one you did not make. If it is older than an hour, tell the thinker. Where the owner allows two heavy jobs
-  at once, the second one uses the same name with a `2` at the end.
+- **The lock for heavy jobs:** run `mkdir <lock folder>` before a full check, a long test run or a render, and `rmdir <lock folder>` as
+  soon as it is over, also when it failed. Write both exactly like that, or Claude Code asks for permission and you wait where nobody
+  looks. Never `mkdir -p`: it has to fail when the folder is there.
+  - If it is already there, do something light and try again later. Never remove one you did not make.
+  - If it is older than an hour, tell the thinker. It finds out whether that job is still running, in the owner's other projects too,
+    and removes the folder when it is not. If it cannot tell, it asks the owner.
+  - Where the owner allows two heavy jobs at once, the second one uses the same name with a `2` at the end. A full check only ever
+    uses the name without the `2`, so that two can never run at once.
 - Search only the project folder, never the whole disk.
 - A chat that needs its own copy runs in a git worktree (a second copy of the project folder, made by git, in
   `.claude/worktrees/`). The owner starts it that way, from the main folder: the Worktree switch in the desktop app, or
