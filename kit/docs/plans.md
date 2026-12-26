@@ -7,7 +7,8 @@ Being on this list is not a go-ahead. Nothing here gets built until the owner sa
 
 ## Now
 
-<!-- One line per task that is running: what it is, which chat has it, and what it waits on. -->
+<!-- One line per task that is running: what it is, which chat has it, and what it waits on. If it has a hand-over file, name it here.
+     Brought up to date with every commit. -->
 
 ## Next
 

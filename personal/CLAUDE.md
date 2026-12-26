@@ -20,6 +20,8 @@ stays short. Facts about a project go in that project.
 - Anything that protects me (a block, a check, a limit) comes with one line on what it does not cover.
 - End with a short line on what is waiting on me, until I act on it.
 - To compare designs, make one labelled picture per option, three or four at most. Show options evenly.
+- Show me a rough look first. Polish and measure once I say "that's it".
+- When something is ready to pick, send the pictures first and then one question. The question is what reaches my phone.
 
 ## Commits
 
@@ -28,7 +30,9 @@ stays short. Facts about a project go in that project.
 
 ## Chats and helpers
 
-- Name a role chat after its role and model (Coder Opus, Tester Sonnet), never after its task.
+- Name a role chat after its role and model, with the task in brackets: Coder Opus (saving), Tester Sonnet (round 3).
+- Once I have decided the work, start the chat. Do not ask again whether to send the brief.
+- Set the effort of every chat you start, or it takes over yours: high for thinkers, testers and risky work, medium for the rest.
 - A new task gets a fresh chat with a short brief. A fix to the same task goes back to the chat that did it.
 - Use the cheapest model that can do the job.
 
@@ -36,4 +40,4 @@ stays short. Facts about a project go in that project.
 
 - Never run two full checks or other heavy jobs at once. Stop every test run, server and window you started.
 - Never search the whole disk. Stay in the project or a folder I named.
-- No windows popping up while I am using it.
+- No windows popping up on the screen I am using. On a second screen it is fine, one at a time.

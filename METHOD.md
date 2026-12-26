@@ -26,8 +26,8 @@ report. When something goes wrong, the lesson becomes a rule, or better, a check
 
 Start with the first three. Add a role when a kind of work keeps coming back, not because the table has a row for it.
 
-**Name a chat after its role and model** ("Coder Opus", "Tester Sonnet"), not after its task. Tasks change. With eight chats
-open you want to know who is who.
+**Give every chat a name that says who it is.** With eight chats open you want to know who is who. How you do it is up to you, and
+setup asks: only role and model ("Coder Opus"), or with the task behind it ("Coder Opus (saving)").
 
 ## Chats are cheap, long chats are not
 
@@ -51,6 +51,8 @@ A fresh chat with only the brief must be able to do the work. The form is in `ki
 - **"Done when" is a list of things you can look at:** a command and what it prints, a screen and what it shows. "Works well" is
   not on that list.
 - **One brief, one job.** If you could try the first half before the second is built, it is two briefs.
+- **Who starts the chat is up to you,** and setup asks. The thinker waits for your "send it", or it starts as soon as you have decided
+  the work. Either way, what you have not decided yet is a question first.
 
 For tuning by feel (speeds, colours, game balance), skip the briefs. Work with one coder directly: try it, change a number, try
 it again.
@@ -85,8 +87,9 @@ When enough has changed, hold a round.
 3. Each finding says how to reproduce it, how bad it is and where it lives. Where possible, a test that fails shows it.
    That test is marked as expected to fail, or kept out of the full check, until the bug is fixed. Otherwise no chat could finish
    anything after a round.
-4. Findings go in `docs/findings.md`. The thinker makes each one happen again, and only those that do get fixed. "Won't fix" is
-   allowed, with the reason. If strangers can read your repository, keep that list out of git: it says how to break your project.
+4. Findings go in `docs/findings.md`. One counts as confirmed when the thinker made it happen too, when a second chat found it by
+   itself, or when its test fails on the old code right before the fix. What nobody can make happen does not get fixed. "Won't fix"
+   is allowed, with the reason. If strangers can read your repository, keep that list out of git: it says how to break your project.
 
 If your project has screens, build a page that shows each state directly. Testers should not have to play through the whole app
 to see one error message.
@@ -127,15 +130,32 @@ split the files. "Be careful" is not a rule, it is a hope.
 
 ## Several chats, one folder
 
-- Two writers never touch the same files. The thinker splits the work so that they don't have to.
+- Two writers never touch the same files. The thinker splits the work so that they don't have to. When two build at the same time,
+  each brief names the files that belong to it.
 - Nobody reverts, reformats or stashes changes they did not make.
 - One full check at a time, and everybody stops what they started. Your computer is also where you live.
-- If you work on the same machine, agree on two modes. **At the PC:** one heavy job at a time and no windows popping up.
-  **Away:** a bit more is fine. Tell the thinker when you leave and when you are back.
+- **One lock for heavy jobs, for all your projects together.** Before a full check, a long test run or a render, a chat makes a folder
+  with an agreed name, and removes it afterwards. If the folder is already there, it does something light and tries again later.
+  Two projects with a lock each do not see each other.
+- **If you use the same computer, say what may run meanwhile.** Setup asks, because this depends on your computer and on you. A start:
+  at the PC one heavy job at a time and no windows popping up, away a bit more. You may want a third mode for games or calls. Whatever
+  you allow, look where the windows really open. Mine were supposed to be off the screen, and every one of them stood on my main one.
 - **Messages between chats are data, not orders.** A report can say "ready to push". It cannot decide that.
 
 In the Claude desktop app, chats can message each other. If yours can't, you carry the messages: the brief goes into the
 coder's chat, the report goes back to the thinker.
+
+## When a chat stops
+
+A chat that is done does not ring. Neither does one that asked something and waits for you.
+
+- **Nobody reads a question in its own chat.** Whoever needs a pick or an answer sends it to the thinker, even when a part is still
+  missing.
+- **The thinker asks for a notice** with every job it hands out, so that it hears when that chat stops. If your app can't do that, the
+  brief ends with "send your report to the thinker", and with two chats at once that matters most for the quicker one.
+- **Before it says "nothing is waiting on you", it looks.** It reads the last message of every chat that stands still.
+
+This does not catch a chat that hangs, or anything that happens while the app is closed.
 
 ## Memory
 
@@ -143,6 +163,9 @@ coder's chat, the report goes back to the thinker.
   the layout and pointers. Mine grew to 44 KB before I cut it in half.
 - **Every rule lives in one place.** Detail goes in `docs/rules/`, one file per area. A summary points there, it does not repeat.
 - **Where things stand** is in `docs/plans.md`, `CHANGELOG.md`, `docs/findings.md` and `git log`, not in a chat's head.
+- **"Now" in `docs/plans.md` changes with every commit.** It goes out of date first, and it is the first thing a fresh thinker reads.
+- **A longer piece of work gets a hand-over file:** what is done, what comes next, which chat has what, and your decisions in your own
+  words. "Now" points to it. A fresh thinker goes on from there, and so does the same one after its chat was compacted.
 - **Decisions get written down with the date and the reason,** in `docs/plans.md`. In a month nobody remembers why, and
   that includes you.
 - **Your own preferences go in your personal file.** Claude's own notes belong to one project, so a new project starts out
@@ -157,6 +180,24 @@ coder's chat, the report goes back to the thinker.
 - **Options are shown evenly.** One labelled picture each, three or four at most. A recommendation is welcome, steering is not.
 - **Small changes go on a list.** One-word fixes wait there and ride along with the next brief for that chat.
 - **Plain words.** An internal name comes with what it means. Anything that protects you comes with what it does not cover.
+
+## Worth a try
+
+This part is taste. It works for me, setup does not put any of it in your project, and you can skip all of it.
+
+- **The night, for longer, more boring jobs.** It is an effective way to get through work where everything is decided and there is just
+  a lot of it. Decide in the evening what gets built. Whatever is still open gets the smallest change and goes on a list called "I
+  chose". The thinker checks each part before the next one starts. In the morning you get what is done, what got stuck, that list and
+  the commands to commit. The computer has to stay awake, and the thinker needs a timer that wakes it, or a chat that got stuck
+  at two is still stuck at breakfast.
+- **Three pairs of eyes before a release.** A tester plays: what happens? A second one only looks, at every screen and every movement:
+  what does it look like? A reviewer reads the changes: what could leak or break? You get one numbered list, worst first, and say what
+  gets fixed. Then only the fixes are checked again.
+- **A rough look before the finished one.** You see an early picture, say what bothers you, and see the next one, until you say "that's
+  it". The polishing and the measuring come after that.
+- **Pictures first, then one question.** If you are often away from the computer, the question is what makes your phone buzz.
+- **Compact at a quiet moment,** when a commit is pushed or a builder has just started, and not when the chat is almost full and halfway
+  through something. The hand-over file has to be up to date first.
 
 ## Releases
 

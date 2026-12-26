@@ -80,6 +80,7 @@ In one chat, it would probably have ended at "fixed".
 | **Never search the whole disk.** | A search for one lost script went through every drive for most of a day, long after everyone had stopped waiting for it. |
 | **New task, new chat.** | One chat had run for so long that it dragged about 549,000 tokens of old conversation into every step. |
 | **Repeat what waits on me.** | A coder's question got buried in a long message, then forgotten for three replies. The coder sat there politely. |
+| **Nobody reads a question in its own chat.** | A designer had finished and asked me to pick. The question stood in its own chat for 45 minutes while the thinker told me that nothing was waiting on me. |
 | **Walls, not wishes.** | "Never read the secrets file" was a polite request for weeks. Now it is a blocked permission. |
 | **I commit.** | "Let's commit" meant "give me the message". Claude heard "go". |
 
@@ -96,7 +97,7 @@ That is on Max. On a small plan, start with a thinker and one coder.
 - **It is not for tiny jobs.** To change one button, just ask Claude to change the button.
 - **The blocks stop accidents, not a determined chat.** They match the text of a command, and there are ways around that.
 - **It does not know if your thing is any good.** It can show that the button works. Whether anyone wants the button is on you.
-- **It is used on my projects, not proven on yours.** That means a web app and a game that has only just started, one person
+- **It is used on my projects, not proven on yours.** That means a web app and a game that is still being built, one person
   deciding, on Windows, in the Claude desktop app. The terminal should work too, but I have not tested the method there.
 - **Some of it is new.** I have worked with role chats since November 2026. The blocks, the "Done when" list and a few other
   rules only joined in late December, so they have seen much less use.

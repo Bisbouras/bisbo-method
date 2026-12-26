@@ -54,6 +54,13 @@ Use clickable questions if you can, your recommendation first. Leave out whateve
 6. **What is the full check?** The one command, or short list, that has to pass before anything counts as done. If there is
    none, suggest the smallest useful one and say that it still has to be built.
 7. **Personal preferences too?** Offer `personal/CLAUDE.md`: how the owner likes to be asked and answered, for all their projects.
+8. **How should the chats work with you?** This is taste, so do not decide it for them. Skip what their personal file already answers.
+   - **Names:** only role and model ("Coder Opus"), or with the task behind it ("Coder Opus (saving)"). The second one helps when several
+     chats of the same role run at once.
+   - **Starting a chat:** the thinker waits for "send it", so the owner sees every brief first (recommend this to somebody new), or it
+     starts as soon as the owner has decided the work.
+   - **While they use the computer:** how many heavy jobs at once, and whether windows may pop up, on which screen. Suggest two modes:
+     at the PC one heavy job at a time and no windows, away two. Ask whether they need a third one, for games or calls.
 
 Do not ask about folder names. Use these, show them in the plan, and change them if the owner wants something else:
 
@@ -63,6 +70,7 @@ Do not ask about folder names. Use these, show them in the plan, and change them
 | `<marketing folder>` | `docs/marketing/` |
 | `<links file>` | `docs/links.md` |
 | `<UI folder>` | the front end folder you found |
+| `<lock folder>` | `~/claude-heavy.lock`, outside every project, so that all of the owner's projects share it |
 
 The chats make these files and folders when they first need them. Do not create them now.
 
@@ -112,7 +120,8 @@ blocked, in plain words, and what the blocks do not cover. Then ask for a yes.
   that do not fit this project. Never invent an answer: leave the placeholder in and list it in your report.
 - **`docs/brief-template.md`:** copy it as it is. Its placeholders are filled in for each task, not now. Only the "Don't commit"
   line changes, if Claude may commit, and the folder name, if you use `notes/`.
-- **`docs/chat-roles.md`:** delete the roles the owner did not pick, both the starter line and the section.
+- **`docs/chat-roles.md`:** delete the roles the owner did not pick, both the starter line and the section. The three answers from
+  question 8 go where the file asks for them.
 - **Failing tests, in the tester's section:** write down how this project marks a test that is expected to fail, for example
   `it.fails` in Vitest, `it.failing` in Jest or `xfail(strict=True)` in pytest. If its test tool has nothing like that, pick a file
   name ending, and say in the report that the full check still has to leave those files out.
