@@ -97,9 +97,11 @@ That is on Max. On a small plan, start with a thinker and one coder.
 
 - **It is not for tiny jobs.** To change one button, just ask Claude to change the button.
 - **The blocks stop accidents, not a determined chat.** They match the text of a command, and there are ways around that.
+- **It does not take the blame.** If something you release is broken, that is on you, not on Claude.
 - **It does not know if your thing is any good.** It can show that the button works. Whether anyone wants the button is on you.
 - **It is used on my projects, not proven on yours.** That means a web app and a game that is still being built, one person
-  deciding, on Windows, in the Claude desktop app. The terminal should work too, but I have not tested the method there.
+  deciding, on Windows, in the Claude desktop app. A few friends have used it for projects of their own too. The terminal should
+  work too, but I have not tested the method there.
 - **Some of it is new.** I have worked with role chats since November 2026. The blocks, the "Done when" list and a few other
   rules only joined in late December, so they have seen much less use.
 
