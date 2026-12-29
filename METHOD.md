@@ -19,7 +19,7 @@ report. When something goes wrong, the lesson becomes a rule, or better, a check
 | **Tester** | Looks for bugs and proves them | Fixes them | Sonnet, high effort |
 | **UI coder** | The front end | Adds logic that belongs in the core | Sonnet |
 | **Reviewer** | Reads a plan or a risky change cold | Builds | The strongest you can afford |
-| **Designer** | Pictures for you to pick from | Touches the product | Opus |
+| **Designer** | Draws options for you to pick from, and builds your pick if the brief says so | Changes the product before you picked | Opus |
 | **Marketer** | Drafts posts for you to send | Posts anything | Sonnet |
 | **Lookup** | Quick questions, and the list of small changes | Edits anything else | Haiku |
 | **Scout** | Reads links and tools you found, and says use, watch or skip | Installs anything | Sonnet |
@@ -34,10 +34,16 @@ setup asks: only role and model ("Coder Opus"), or with the task behind it ("Cod
 Each step sends the conversation along again. A chat that has been running for weeks pays for those weeks every time it does
 anything.
 
-- **A new task gets a new chat** with a short brief. A fix to the same task goes back to the chat that did it.
+- **A new task gets a new chat** with a short brief. A small fix goes back to the chat that did it, unless that chat worked in a copy
+  and something from it is committed already (see [Several chats at once](#several-chats-at-once)). A whole new round gets a fresh chat
+  too, once the old one is long. For me that is at about 150,000 tokens. A fresh chat only knows what is written down, so the small
+  things you said along the way go in the brief.
 - **A fresh thinker after every release,** once the notes say where things stand.
 - **The cheapest model that can do the job.** Strongest: core rules, saved data, security, reviews. Middle: interface, small
-  fixes, docs, tests. Cheapest: anything that only reads.
+  fixes, docs, tests. Cheapest: anything that only reads. Once the hard part of a big job is done, the rest of it (recordings, picture
+  sheets, long lists) can go to a cheaper chat.
+- **Set the effort too, for every chat.** Otherwise a chat that the thinker starts takes over the thinker's, and a one-line fix gets
+  thought about like a big plan. High for thinking, testing, reviews, design and risky work, medium for the rest.
 - **Point at sections, not whole files.** "Read the part about refunds in `docs/rules/payments.md`" beats "read the docs".
 
 ## The brief
@@ -128,16 +134,28 @@ change a `.env` file either, so that one is yours too.
 Before adding a rule, ask where the lesson belongs. Something was not checked: add a check. Two chats got in each other's way:
 split the files. "Be careful" is not a rule, it is a hope.
 
-## Several chats, one folder
+## Several chats at once
 
-- Two writers never touch the same files. The thinker splits the work so that they don't have to. When two build at the same time,
-  each brief names the files that belong to it.
+- **One builder works in the project folder. Two or more at once get a copy each,** a git worktree like the testers have. In one folder
+  they trip over each other's half-finished work, and when a check fails, nobody knows whose change it was.
+- **The thinker joins the copies, one at a time.** It looks in the copy itself for what changed, because a report can forget a file. What
+  changed on both sides is joined by hand, never copied over. The full check runs on the joined version, you commit, and only then
+  comes the next one. Two copies that both pass can still fail together.
+- **Approved parts go in soon.** A part that you like and that can stand alone goes in right away, with its own check and commit. The
+  longer a copy waits, the harder it gets to join. The price is a few more commits for you.
+- **A copy goes once its work is committed.** It still stands on the old version, so the next part starts in a new one. And each copy takes
+  about as much room as the whole project.
+- Two writers never touch the same files, also when each has a copy. The thinker splits the work so that they don't have to. When two
+  build at the same time, each brief names the files that belong to it.
 - Nobody reverts, reformats or stashes changes they did not make.
 - One full check at a time, and everybody stops what they started. Your computer is also where you live.
 - **One lock for heavy jobs, for all your projects together.** Before a full check, a long test run or a render, a chat makes a folder
-  with an agreed name, and removes it afterwards. If the folder is already there, it does something light and tries again later.
-  Two projects with a lock each do not see each other. A chat that dies leaves its folder behind, so the thinker may clear an old one
-  once it knows that the job is gone. It is an agreement, not a block: it does not stop a chat that forgets it.
+  with an agreed name, puts the name of its project in it, and removes both afterwards. If the folder is already there, it does
+  something light and tries again later. Two projects with a lock each do not see each other. A chat that dies leaves its folder
+  behind, so the thinker may clear an old one once it knows that the job is gone. It is an agreement, not a block: it does not stop a
+  chat that forgets it.
+- **Take that lock with Bash, never with PowerShell.** `mkdir` in PowerShell first looks and then makes the folder, so two chats can both
+  get the lock. In a test with two at the same instant, both got it 296 times out of 300. With Bash it did not happen in 100 tries.
 - **If you use the same computer, say what may run meanwhile.** Setup asks, because this depends on your computer and on you. A start:
   at the PC one heavy job at a time and no windows popping up, away a bit more. You may want a third mode for games or calls. Whatever
   you allow, look where the windows really open. Mine were supposed to be off the screen, and every one of them stood on my main one.
@@ -152,11 +170,14 @@ A chat that is done does not ring. Neither does one that asked something and wai
 
 - **Nobody reads a question in its own chat.** Whoever needs a pick or an answer sends it to the thinker, even when a part is still
   missing.
-- **The thinker asks for a notice** with every job it hands out, so that it hears when that chat stops. If your app can't do that, the
-  brief ends with "send your report to the thinker", and with two chats at once that matters most for the quicker one.
+- **The thinker asks for a notice** with every job it hands out, so that it hears when that chat stops. With several chats that is not
+  enough: the desktop app only wakes it once the last one has stopped, and the quicker one waits all that time. So every brief says
+  which chat is the thinker, and reports and questions go there as a message.
+- **On longer work the thinker looks by itself,** on a timer. It bothers you only for a question, for something that is ready, or for a
+  chat that has not moved in a while.
 - **Before it says "nothing is waiting on you", it looks.** It reads the last message of every chat that stands still.
 
-This does not catch a chat that hangs, or anything that happens while the app is closed.
+This does not catch everything. A chat that hangs can look busy for a long time, and while the app is closed nobody looks.
 
 ## Memory
 
@@ -178,7 +199,9 @@ This does not catch a chat that hangs, or anything that happens while the app is
 - **Do the size asked.** A short yes covers what was named. Everything around it is offered in one line.
 - **Questions come with choices,** the recommendation first, so you can answer from the sofa.
 - **What waits on you is repeated** in the last line until you deal with it.
-- **Options are shown evenly.** One labelled picture each, three or four at most. A recommendation is welcome, steering is not.
+- **Options are shown evenly.** One labelled picture each, three or four at most. A recommendation is welcome, steering is not. When
+  several questions are open, each picture says which one it belongs to.
+- **What was decided without you comes at the end.** Only what you would see or notice, five at most, each with the other option.
 - **Small changes go on a list.** One-word fixes wait there and ride along with the next brief for that chat.
 - **Plain words.** An internal name comes with what it means. Anything that protects you comes with what it does not cover.
 

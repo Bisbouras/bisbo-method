@@ -72,6 +72,7 @@ Do not ask about folder names. Use these, show them in the plan, and change them
 | `<links file>` | `docs/links.md` |
 | `<UI folder>` | the front end folder you found |
 | `<lock folder>` | `~/claude-heavy.lock`, outside every project, so that all of the owner's projects share it |
+| `<project>` | a short name for this project, one word without spaces. It goes in the lock folder, so that the others see whose job is running |
 
 The chats make these files and folders when they first need them. Do not create them now.
 
@@ -116,7 +117,8 @@ blocked, in plain words, what the blocks do not cover, and that the lock folder'
   worktree can't, and there is no backup of them: tell the owner both.
 - **Worktrees:** add `.claude/worktrees/` to `.gitignore`. That is where Claude Code keeps them. If the project needs an ignored
   file to run, such as `.env`, offer a `.worktreeinclude` file that names it: Claude Code copies those files into each new
-  worktree.
+  worktree. The copies lie inside the project folder, so make sure that the full check in the main folder skips them: test and lint tools
+  do not always go by `.gitignore`. If a setting is missing for that, put it in the plan for the owner's yes.
 - **Fill in everything between `<` and `>`** from what you found and what the owner said. Delete example rules and table rows
   that do not fit this project. Never invent an answer: leave the placeholder in and list it in your report.
 - **`docs/brief-template.md`:** copy it as it is. Its placeholders are filled in for each task, not now. Only the "Don't commit"
@@ -141,7 +143,8 @@ blocked, in plain words, what the blocks do not cover, and that the lock folder'
   every case. In `docs/chat-roles.md`, "Never commit or push" becomes: "Commit only when the owner says so, each time. Name your
   own files in the command. Never `git add .`, `git add -A` or `git commit -a`: they take other chats' unfinished work along."
 - **No git, because the owner does not want it:** skip step 5.5 and the first step in the report. Say that worktrees will not
-  work, and that there is no history to go back to when something goes wrong.
+  work, and that there is no history to go back to when something goes wrong. In `docs/chat-roles.md`, replace everything about
+  worktrees and copies with "One builder at a time".
 - **More secrets:** add a `Read(...)` line for every secrets file of this project that is not covered yet, by its name only.
   If the project's example file has another name, such as `.env.dist` or `.env.local.example`, add a `Read(!**/.env.dist)` line for
   it below the other lines with `!`.
@@ -150,8 +153,10 @@ blocked, in plain words, what the blocks do not cover, and that the lock folder'
   case, also when Claude may push. If a push is what deploys the project, say so, and recommend that only the owner pushes.
 - **The lock for heavy jobs:** its folder is outside the project, so Claude Code may ask for permission every time, and that chat then
   waits where nobody looks. Give the settings file an `allow` list with the exact commands: `Bash(mkdir ~/claude-heavy.lock)`,
-  `Bash(rmdir ~/claude-heavy.lock)`, and the same two with `PowerShell`. If the owner allows two heavy jobs at once, add the same
-  four for `~/claude-heavy.lock2`. Never put a `*` in these lines.
+  `Bash(mkdir ~/claude-heavy.lock/<project>)`, `Bash(ls -l ~/claude-heavy.lock)` and
+  `Bash(rmdir ~/claude-heavy.lock/<project> ~/claude-heavy.lock)`. If the owner allows two heavy jobs at once, add the same four for
+  `~/claude-heavy.lock2`. Never put a `*` in these lines, and add none for `PowerShell`: its `mkdir` can give the lock to two chats at
+  once.
 - **Do the settings file last.** It blocks Claude from editing it again, which is the point.
 - **Personal preferences**, only if the owner wants them: they go in `~/.claude/CLAUDE.md`. First change the lines about names,
   starting a chat, heavy jobs and windows to what they answered in question 7. Then let the owner go through all the lines.

@@ -11,6 +11,7 @@ stays short. Facts about a project go in that project.
 - **Do the size asked.** A short yes covers exactly what was named. Offer anything around it in one line. When I push back on one
   thing, change that thing only.
 - **Never guess a decision that is mine** (how something looks, works, is worded or costs). Ask first.
+- **At the end, list what you decided without me:** only what I would see or notice, five at most, each with the other option.
 - **Make questions with choices clickable,** your recommendation first.
 - **Do not ask again** about something I closed, unless something about it changed.
 - **When I bring an idea, start with the strongest argument against it.** Then what is good about it, and whether you would do it. If you
@@ -24,7 +25,8 @@ stays short. Facts about a project go in that project.
 - End with a short line on what is waiting on me, until I act on it.
 - To compare designs, make one labelled picture per option, three or four at most. Show options evenly.
 - Show me a rough look first. Polish and measure once I say "that's it".
-- When something is ready to pick, send the pictures first and then one question. The question is what reaches my phone.
+- When something is ready to pick, send the pictures first and then one question. The question is what reaches my phone. With
+  more than one question, each picture says which one it belongs to.
 
 ## Commits
 
@@ -35,8 +37,10 @@ stays short. Facts about a project go in that project.
 
 - Name a role chat after its role and model, with the task in brackets: Coder Opus (saving), Tester Sonnet (round 3).
 - Once I have decided the work, start the chat. Do not ask again whether to send the brief.
-- Set the effort of every chat you start, or it takes over yours: high for thinkers, testers and risky work, medium for the rest.
-- A new task gets a fresh chat with a short brief. A fix to the same task goes back to the chat that did it.
+- Set the effort of every chat you start, or it takes over yours: high for thinkers, testers, reviewers, designers
+  and risky work, medium for the rest.
+- A new task gets a fresh chat with a short brief. A small fix goes back to the chat that did it. A new round
+  gets a fresh chat too, once the old one is long.
 - Use the cheapest model that can do the job.
 
 ## This computer

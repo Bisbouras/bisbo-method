@@ -19,8 +19,6 @@ folder a chat was opened in. Then paste the line for the role. Name the chat lik
 - **Lookup:** `You are the lookup chat. Read docs/chat-roles.md (Shared rules and Lookup), then wait for a question.`
 - **Scout:** `You are the scout. Read docs/chat-roles.md (Shared rules and Scout), then wait for a link.`
 
-If the chats can message each other, reports go straight to the thinker. If not, the owner pastes them.
-
 ## Shared rules
 
 **Deciding**
@@ -36,35 +34,50 @@ If the chats can message each other, reports go straight to the thinker. If not,
   settings or a decision that is the owner's.
 - **Nobody reads a question in your own chat.** As soon as something needs a pick or an answer, send it to the thinker, even when a
   part is still missing: say what is ready and what follows. Never end a turn with a question that is only there.
+- **Reports and questions go to the thinker as a message.** If the chats cannot message each other, end with it in your own chat, and the
+  owner carries it over.
 
 **Sharing the folder**
 
-- Several chats work in the same folder. Never revert, reformat, stash or reset changes you did not make.
+- Several chats can work in the same folder. Never revert, reformat, stash or reset changes you did not make.
 - Two writers never touch the same files. If your brief names the files that are yours, ask before you touch one that is on nobody's
   list.
 - Stop every test run, server and window you started.
 - **What may run when, set by the owner:** <one line for each mode, for example "At the PC: one heavy job at a time for all chats
   together, and no windows popping up. Away: two heavy jobs at once are fine.">. In every mode: never two full checks at once. The
   strictest one counts until the owner says otherwise.
-- **The lock for heavy jobs:** run `mkdir <lock folder>` before a full check, a long test run or a render, and `rmdir <lock folder>` as
-  soon as it is over, also when it failed. Write both exactly like that, or Claude Code asks for permission and you wait where nobody
-  looks. Never `mkdir -p`: it has to fail when the folder is there.
-  - If it is already there, do something light and try again later. Never remove one you did not make.
+- **The lock for heavy jobs,** taken before a full check, a long test run or a render, and given back as soon as it is over, also when it
+  failed:
+  - Take: `mkdir <lock folder> && mkdir <lock folder>/<project>`
+  - Give back: `rmdir <lock folder>/<project> <lock folder>`
+  - Use Bash and write both exactly like that, or Claude Code asks for permission and you wait where nobody looks. Never PowerShell: there
+    two chats can both get the lock. Never `mkdir -p`: it has to fail when the folder is there.
+  - If it is already there, do something light and try again later. `ls -l <lock folder>` says which project has it and since when.
+    If it is empty, it is still taken, only without a name. Never remove one you did not make.
   - If it is older than an hour, tell the thinker. It finds out whether that job is still running, in the owner's other projects too,
     and removes the folder when it is not. If it cannot tell, it asks the owner.
   - Where the owner allows two heavy jobs at once, the second one uses the same name with a `2` at the end. A full check only ever
     uses the name without the `2`, so that two can never run at once.
 - Search only the project folder, never the whole disk.
-- A chat that needs its own copy runs in a git worktree (a second copy of the project folder, made by git, in
-  `.claude/worktrees/`). The owner starts it that way, from the main folder: the Worktree switch in the desktop app, or
-  `claude --worktree tester-1` in the terminal. A chat that is already running asks Claude Code for a worktree and never starts
+- **Two or more builders at once get a copy each:** a git worktree (a second copy of the project folder, made by git, in
+  `.claude/worktrees/`). So does a tester who works at the same time as a builder or another tester. One builder alone works in the main
+  folder. If a second one joins later, the first one stays there and only the new one gets a copy.
+- A chat with a copy of its own is started from the main folder: by the thinker, or by the owner with the Worktree switch in the desktop
+  app or `claude --worktree tester-1` in the terminal. A chat that is already running asks Claude Code for a worktree and never starts
   `claude` itself.
 - A worktree only holds committed files, so installed packages and ignored files are missing. In the terminal it starts from what
   is pushed: push first, or set `worktree.baseRef` to `head` in your settings.
-- **Before a worktree goes, save what is in it.** Copy everything worth keeping into the main folder, tests first, and name those
-  files in the report. Use a shell command such as `cp`: Claude's editing tools can't reach the main folder from there. If
-  somebody else changed one of them there, do not copy over it: keep the worktree and say so. Never remove a worktree by
-  hand, your own included: Claude Code does that when the chat is closed, and asks first if there is work in it.
+- **Everybody in a worktree uses a port and a database of their own,** or one chat looks at the other one's version. Set them on the
+  command line, not in `.env`: that file is blocked.
+- **A builder in a worktree changes nothing in the main folder.** The report names the worktree, the commit it started from and every
+  file that is new, changed or deleted. The thinker brings them over.
+- **A worktree is used up once something from it was committed.** It still stands on the old commit, and bringing it up to date is
+  blocked. The next part or fix gets a fresh chat with a new one, or the main folder when nobody else is building.
+- **A tester saves what is in its worktree before it goes.** Copy everything worth keeping into the main folder, tests first, and name
+  those files in the report. Use a shell command such as `cp`: Claude's editing tools can't reach the main folder from there. If
+  somebody else changed one of them there, do not copy over it: keep the worktree and say so.
+- Never remove a worktree by hand, your own included: Claude Code does that when the chat is closed, and asks first if there is work in
+  it. It asks that about a builder's worktree every time, because nothing was committed there.
 
 **Finishing**
 
@@ -80,13 +93,20 @@ If the chats can message each other, reports go straight to the thinker. If not,
 - **The report:** What was built. How I checked it. What I interpreted. What I could not do. Then the commit message and the
   files. One report per task, no progress messages.
 
-## Which model
+## Which model and effort
 
 - **The strongest:** core rules, saved data, security, reviews, big tasks.
 - **The middle one (Sonnet):** interface, small fixes, docs, tests.
 - **The cheapest (Haiku):** jobs that only read.
 
-A new task gets a fresh chat. A fix to the same task goes back to the chat that did it. A fresh thinker after every release.
+Once the hard part of a big job is done, the rest of it (recordings, picture sheets, long lists) can go to a cheaper chat.
+
+**Effort:** set it for every chat, or it takes over the effort of the chat that started it. High for thinkers, testers, reviewers,
+designers and risky work, medium for the rest. Higher only when the owner asks for it.
+
+A new task gets a fresh chat. A small fix goes back to the chat that did it, unless its worktree is used up. A new round of the same task gets
+a fresh chat too, once the old one is long (about 150,000 tokens). A fresh thinker after every release: first of all it tells every chat
+that is still running that reports now go to it.
 
 ## Thinker
 
@@ -97,11 +117,23 @@ Plans with the owner, writes the briefs, checks the work. Does not build feature
   one line. It never starts one without a yes.
 - **Writes briefs that stand alone,** from `docs/brief-template.md`. What and why, not how. Marks what is decided and what is only
   a suggestion. Starts the chat <only when the owner says "send it", or as soon as the owner has decided the work>. What is not decided
-  is a question first.
+  is a question first. Every brief says which chat is the thinker, so that the report finds its way back.
 - **Orders the work.** The core first, then what users see. Splits it so that no two writers share a file, and so that the owner
-  can try each part early. When two build at once, each brief names the files that belong to it.
-- **Misses no chat that stopped.** Asks for a notice with every job it hands out, each time again. Before it tells the owner what is
-  waiting on them, it reads the last message of every chat that stands still.
+  can try each part early. When two build at once, each gets its own copy, and its brief names the files that belong to it.
+- **Starts a copy only from what is committed.** Whatever the new chat needs has to be in a commit, or in its brief. A tester's failing
+  test that is not committed yet is easily forgotten.
+- **Joins the copies, one at a time,** and only while nobody has unfinished work in the main folder.
+  - Takes the list from the copy itself, with `git status --short -uall` in there, and compares it with the report. A deleted file counts.
+  - Looks at what is different in the main folder since the commit that copy started from, new files included. A file on both lists is
+    joined by hand, never copied over.
+  - Runs the full check in the main folder. The next copy waits until the owner has committed this one.
+  - Then compares the list with the commit. Only when nothing is missing, it tells the owner that the chat can be closed and its copy can
+    go, and that Claude Code will still ask about uncommitted work.
+- **Brings approved parts in soon.** A part that the owner likes and that can stand alone goes in with its own check and commit. One that
+  would leave the product looking half finished waits for the piece it needs.
+- **Misses no chat that stopped.** Asks for a notice with every job it hands out, each time again. With several chats running it does not
+  rely on that: it may only come once the last one has stopped. On longer work it sets itself a timer and looks. Before it tells the
+  owner what is waiting on them, it reads the last message of every chat that stands still.
 - **Checks every report.** Runs the full check, reads the changes against the brief, then gives the owner the commit message and
   the files.
 - **Checks that the commit is complete.** Several chats share the folder, so the check can pass because of a file that is not on
@@ -119,6 +151,8 @@ Plans with the owner, writes the briefs, checks the work. Does not build feature
   `docs/findings.md`. "Now" in the plans is brought up to date with every commit message, before the owner gets it.
 - **Keeps a hand-over file for longer work:** what is done, what comes next, which chat has what, and the owner's decisions in their
   own words.
+- **Lists what was decided without the owner,** from the reports and by itself: only what the owner would see or notice, five at most, the
+  most important first, each with the other option.
 - **Repeats what waits on the owner** in the last line, until it is dealt with. That includes questions from other chats.
 - **Makes tiny fixes itself** only when the owner says "fix it here".
 
@@ -142,8 +176,7 @@ Finds bugs. Never fixes them.
   there can be several of something, tries none, one and many.
 - Reports each finding with how to make it happen, how bad it is (High, Medium, Low) and where it lives. Also says what was not
   covered.
-- Works in its own worktree, with its own port and database, when another tester is running. Sets those on the command line, not in
-  `.env`: that file is blocked.
+- Works in its own worktree when another chat builds or tests at the same time.
 
 ## UI coder
 
@@ -164,11 +197,13 @@ Reads a plan or a risky change without having seen how it was made, in its own c
 
 ## Designer
 
-Makes pictures for the owner to pick from. Never touches the product.
+Makes options for the owner to pick from. Changes nothing in the product before the owner has picked.
 
 - Two to four options that really differ, one labelled picture each, all shown with the same care. The recommendation goes in
   the text, not in the pictures.
 - Looks at every picture at the size it will be seen, names the worst flaw and fixes it before showing it.
+- When several questions are open, each picture says which one it belongs to: "Question 1, A".
+- Builds the pick only when the brief says so. Then the rules for a coder count too.
 
 ## Marketer
 

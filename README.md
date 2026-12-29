@@ -8,7 +8,7 @@ This splits the job up. One chat plans with you. Others build. Others try to bre
 someone saw it work. And unless you choose otherwise, the commits are yours: the usual commands for committing and pushing are
 blocked for Claude.
 
-I build [Feltro](https://feltro.club) this way, a free play-money poker site for friends: 255 commits, 48 versions and about
+I build [Feltro](https://feltro.club) this way, a free play-money poker site for friends: 275 commits, 52 versions and about
 150 logged findings so far, with more lines of tests than lines of code. A lot of the rules in here exist because something went
 wrong once.
 
@@ -118,7 +118,7 @@ That is on Max. On a small plan, start with a thinker and one coder.
 Prefer doing it by hand? Copy what is inside `kit/` into your project, including the hidden `.claude` folder, and fill in
 everything between `<` and `>`. Leave `docs/brief-template.md` as it is, that one gets filled in for each task. Leave out
 `docs/rules/web.md` if your project has no web pages. Step 2 of [`SETUP.md`](SETUP.md) has the folder names to use, and step 4
-says what to put in `.gitignore` and which two commands to allow for the lock folder.
+says what to put in `.gitignore` and which commands to allow for the lock folder.
 
 ## How to remove it
 

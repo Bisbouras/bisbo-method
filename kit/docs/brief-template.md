@@ -14,6 +14,7 @@ Looks like: <for design: one to three pictures or links, each with what to take 
 
 Read first: <doc sections by heading, and the files to start in.>
 Rules that apply: <the hard rules and docs/rules/ sections this touches.>
+Work in: <the project folder, or your own copy (a worktree) when another chat builds at the same time.>
 Your files: <when another chat builds at the same time: the files that belong to this job.>
 Out of scope: <what not to touch, and who else is working where.>
 Stop at: <for tuning: when to stop trying and report what you reached.>
@@ -29,5 +30,6 @@ Done when:
 - Nothing you started is still running.
 
 Don't commit. Give me a commit message and the list of files. List anything you had to interpret.
-Send your report to the thinker.
+Send your report and every question to the thinker as a message: <the thinker's name or id>. Nobody reads them in your own chat.
+If you cannot send messages, end with it here and the owner carries it over.
 ```
